@@ -1,0 +1,21 @@
+{
+  "name": "reused",
+  "uri": "http://catalogone.example/reused",
+  "prefix": "reused",
+  "xml": {
+    "tagAlias": "lowerCase"
+  },
+  "types": [
+    {
+      "name": "ReusedCallActivity",
+      "superClass": ["bpmn:CallActivity"],
+      "properties": [
+        {
+          "name": "baseCallActivity",
+          "isAttr": true,
+          "type": "String"
+        }
+      ]
+    }
+  ]
+}

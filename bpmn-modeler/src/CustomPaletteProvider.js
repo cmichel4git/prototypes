@@ -1,44 +1,68 @@
-export default function CustomPaletteProvider(
-    palette,
-    create,
-    elementFactory,
-    globalConnect,
-    translate,
-    paletteProvider
-  ) {
-    this._palette = palette;
+class CustomPaletteProvider {
+  constructor(palette, create, elementFactory) {
     this._create = create;
     this._elementFactory = elementFactory;
-    this._globalConnect = globalConnect;
-    this._translate = translate;
-    this._originalPaletteProvider = paletteProvider;
-  
-    // Register ourselves with the palette
+
     palette.registerProvider(this);
   }
 
-CustomPaletteProvider.$inject = [
-    'palette',
-    'create',
-    'elementFactory',
-    'globalConnect',
-    'translate',
-    'paletteProvider'
-];
+  getPaletteEntries() {
+    const elementFactory = this._elementFactory;
+    const create = this._create;
 
-CustomPaletteProvider.prototype.getPaletteEntries = function(element) {
-  const entries = this._originalPaletteProvider.getPaletteEntries(element);
-  console.log('## Palette entry keys:', Object.keys(entries));
-  
-  // remove hand tool
-  delete entries['hand-tool'];
+    function startCreateCallActivity(event) {
+      const callActivityShape = elementFactory.createShape({ type: 'bpmn:CallActivity' });
+      create.start(event, callActivityShape);
+    }
 
-  // remove all gateways
-  delete entries['create.gateway'];
-  delete entries['create.exclusive-gateway'];
-  delete entries['create.inclusive-gateway'];
-  delete entries['create.parallel-gateway'];
-  delete entries['create.event-based-gateway'];
+    function startCreateReused(event) {
+      const shape = elementFactory.createShape({ type: 'reused:ReusedCallActivity' });
+      create.start(event, shape);
+    }
 
-  return entries;
+    return function (entries) {
+      // Remove hand tool
+      delete entries['hand-tool'];
+
+      // Remove gateways
+      delete entries['create.gateway'];
+      delete entries['create.exclusive-gateway'];
+      delete entries['create.inclusive-gateway'];
+      delete entries['create.parallel-gateway'];
+      delete entries['create.event-based-gateway'];
+
+      // Add Call Activity
+      entries['create.call-activity'] = {
+        group: 'activity',
+        className: 'bpmn-icon-call-activity',
+        title: 'Create a Call Activity',
+        action: {
+          dragstart: startCreateCallActivity,
+          click: startCreateCallActivity
+        }
+      };
+
+      // Add Reused Call Activity
+      entries['create.reused-call-activity'] = {
+        group: 'activity',
+        className: 'bpmn-icon-call-activity',
+        title: 'Create a Reused Call Activity',
+        action: {
+          dragstart: startCreateReused,
+          click: startCreateReused
+        }
+      };
+
+      return entries;
+    };
+  }
+}
+
+CustomPaletteProvider.$inject = ['palette', 'create', 'elementFactory'];
+
+const CustomPaletteModule = {
+  __init__: ['customPaletteProvider'],
+  customPaletteProvider: ['type', CustomPaletteProvider]
 };
+
+export default CustomPaletteModule;

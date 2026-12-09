@@ -1,0 +1,125 @@
+/* override bpmn.io */
+.bpmn-icon-hand-tool {
+    display: none;
+}
+.bpmn-icon-gateway-none {
+    display: none;
+}
+/* hide bpmn.io watermark */
+.bjs-powered-by {
+    display: none !important;
+}
+
+/* hide default text-based minimap toggle (replaced by icon button) */
+.djs-minimap .toggle {
+    display: none !important;
+}
+
+/* floating icon toolbar for diagram actions */
+.bpmn-floating-toolbar {
+    position: absolute;
+    z-index: 100;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.bpmn-toolbar-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #333333;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.bpmn-toolbar-icon-btn:hover {
+    background: #f0f4ff;
+    color: #2e74ff;
+}
+
+.bpmn-toolbar-icon-btn.is-active {
+    background: #e8f0ff;
+    border-color: #2e74ff;
+    color: #2e74ff;
+}
+
+/* subtle shadow for BPMN shapes (excludes connectors) */
+.djs-element.djs-shape .djs-visual {
+    filter: url(#bpmn-drop-shadow);
+}
+
+/* selection: show highlight exactly on the element border (no padding) */
+.djs-element.selected .djs-outline {
+    display: none;
+}
+.djs-element.selected.djs-shape .djs-visual > path,
+.djs-element.selected.djs-shape .djs-visual > rect,
+.djs-element.selected.djs-shape .djs-visual > circle,
+.djs-element.selected.djs-shape .djs-visual > polygon,
+.djs-element.selected.djs-shape .djs-visual > polyline {
+    stroke: #2e74ff !important;
+    stroke-width: 2px;
+}
+/* set BPMN shape borders to grey (does not affect connectors/arrows) */
+.djs-element.djs-shape .djs-visual > path,
+.djs-element.djs-shape .djs-visual > rect,
+.djs-element.djs-shape .djs-visual > circle,
+.djs-element.djs-shape .djs-visual > polygon,
+.djs-element.djs-shape .djs-visual > polyline {
+    stroke: #9e9e9e !important;
+}
+
+/* -----------------------------------------------------------------------------
+ * Context pad: force all action icons into a single horizontal row
+ * -------------------------------------------------------------------------- */
+
+.djs-context-pad {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    /* nudge pad so it appears above and roughly centered over the element */
+    transform: translate(-50%, -110%) !important;
+}
+
+.djs-context-pad .group {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+}
+
+.djs-context-pad .entry {
+    position: static !important; /* ignore diagram-js absolute positioning */
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 2px !important;
+}
+
+.djs-context-pad .entry > svg,
+.djs-context-pad .entry .djs-visible {
+    width: 16px;
+    height: 16px;
+}
