@@ -1,0 +1,450 @@
+.bpmn-diff {
+  width: min(1400px, 96vw);
+  text-align: left;
+  color: #e6e6e6;
+}
+
+.bpmn-diff-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #1e2128;
+  border-radius: 8px;
+}
+
+.bpmn-diff-file-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 220px;
+}
+
+.bpmn-diff-file-picker label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #61dafb;
+}
+
+.bpmn-diff-file-picker input[type='file'] {
+  font-size: 0.8rem;
+  color: #ccc;
+}
+
+.bpmn-diff-file-name {
+  font-size: 0.75rem;
+  color: #9aa0a6;
+  word-break: break-all;
+}
+
+.bpmn-diff-compare-btn {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background-color: #61dafb;
+  color: #282c34;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.bpmn-diff-compare-btn:hover:not(:disabled) {
+  background-color: #52c0e6;
+}
+
+.bpmn-diff-compare-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bpmn-diff-layout-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bpmn-diff-layout-toggle-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #61dafb;
+}
+
+.bpmn-diff-layout-toggle-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.bpmn-diff-layout-btn {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  border: 1px solid #444;
+  cursor: pointer;
+  background-color: #2a2f3a;
+  color: #e6e6e6;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bpmn-diff-layout-btn:hover {
+  background-color: #343b48;
+  border-color: #61dafb;
+}
+
+.bpmn-diff-layout-btn--active {
+  background-color: #61dafb;
+  border-color: #61dafb;
+  color: #282c34;
+}
+
+.bpmn-diff-focus-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #e6e6e6;
+  user-select: none;
+  padding-bottom: 0.15rem;
+}
+
+.bpmn-diff-focus-checkbox input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  accent-color: #61dafb;
+}
+
+.bpmn-diff-compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bpmn-diff-compare-btn--secondary {
+  background-color: #3d4654;
+  color: #e6e6e6;
+}
+
+.bpmn-diff-compare-btn--secondary:hover:not(:disabled) {
+  background-color: #4a5568;
+}
+
+.bpmn-diff-summary-item--mode {
+  border-left: 3px solid #61dafb;
+  font-weight: 600;
+}
+
+.bpmn-diff-focus-checkbox input[type='checkbox']:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.bpmn-diff-focus-checkbox:has(input:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bpmn-diff-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  color: #ff8a94;
+  font-size: 0.9rem;
+}
+
+.bpmn-diff-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.bpmn-diff-summary-item {
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  background: #1e2128;
+}
+
+.bpmn-diff-summary-item--added {
+  border-left: 3px solid #52c41a;
+}
+
+.bpmn-diff-summary-item--removed {
+  border-left: 3px solid #ff4d4f;
+}
+
+.bpmn-diff-summary-item--changed {
+  border-left: 3px solid #faad14;
+}
+
+.bpmn-diff-summary-item--layout {
+  border-left: 3px solid #1890ff;
+}
+
+.bpmn-diff-body {
+  --bpmn-diff-viewers-height: 520px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.bpmn-diff-viewers {
+  display: grid;
+  gap: 0.75rem;
+  height: var(--bpmn-diff-viewers-height);
+  min-height: var(--bpmn-diff-viewers-height);
+  max-height: var(--bpmn-diff-viewers-height);
+}
+
+.bpmn-diff-viewers--horizontal {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.bpmn-diff-viewers--vertical {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.bpmn-diff-changes-panel {
+  background: #1e2128;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: var(--bpmn-diff-viewers-height);
+  min-height: var(--bpmn-diff-viewers-height);
+  max-height: var(--bpmn-diff-viewers-height);
+}
+
+.bpmn-diff-changes-panel h3 {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #333;
+  color: #fff;
+}
+
+.bpmn-diff-changes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.bpmn-diff-change-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.2rem;
+}
+
+.bpmn-diff-change-types .bpmn-diff-change-type {
+  margin-bottom: 0;
+}
+
+.bpmn-diff-change-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #2a2f3a;
+  cursor: pointer;
+}
+
+.bpmn-diff-change-item:hover {
+  background: #2a2f3a;
+}
+
+.bpmn-diff-change-item--selected {
+  background: #2a3548;
+}
+
+.bpmn-diff-change-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.2rem;
+}
+
+.bpmn-diff-change-type--added {
+  color: #52c41a;
+}
+
+.bpmn-diff-change-type--removed {
+  color: #ff4d4f;
+}
+
+.bpmn-diff-change-type--changed {
+  color: #faad14;
+}
+
+.bpmn-diff-change-type--layoutChanged {
+  color: #1890ff;
+}
+
+.bpmn-diff-change-summary {
+  color: #e6e6e6;
+  line-height: 1.35;
+}
+
+.bpmn-diff-change-details {
+  color: #9aa0a6;
+  margin-top: 0.15rem;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+.bpmn-diff-viewer-panel {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.bpmn-diff-viewer-panel h3 {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  background: #f0f2f5;
+  color: #333;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.bpmn-diff-canvas {
+  flex: 1;
+  min-height: 0;
+  background: #fafafa;
+}
+
+.bpmn-diff-canvas .bjs-powered-by {
+  display: none;
+}
+
+.bpmn-diff-tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: 320px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(30, 33, 40, 0.96);
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.bpmn-diff-tooltip-type {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.bpmn-diff-tooltip-type--added {
+  color: #52c41a;
+}
+
+.bpmn-diff-tooltip-type--removed {
+  color: #ff4d4f;
+}
+
+.bpmn-diff-tooltip-type--changed {
+  color: #faad14;
+}
+
+.bpmn-diff-tooltip-type--layoutChanged {
+  color: #1890ff;
+}
+
+.bpmn-diff-tooltip-summary {
+  color: #e6e6e6;
+}
+
+.bpmn-diff-tooltip-details {
+  margin-top: 0.25rem;
+  color: #9aa0a6;
+  white-space: pre-line;
+}
+
+.bpmn-diff-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #9aa0a6;
+  font-size: 0.9rem;
+}
+
+/* Marker styles for diff highlights (bpmn-js canvas markers) */
+.bpmn-diff-marker-added:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: rgba(82, 196, 26, 0.35) !important;
+  stroke: #52c41a !important;
+}
+
+.bpmn-diff-marker-removed:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: rgba(255, 77, 79, 0.35) !important;
+  stroke: #ff4d4f !important;
+}
+
+.bpmn-diff-marker-changed:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: rgba(250, 173, 20, 0.35) !important;
+  stroke: #faad14 !important;
+}
+
+.bpmn-diff-marker-layout:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: rgba(24, 144, 255, 0.25) !important;
+  stroke: #1890ff !important;
+}
+
+.bpmn-diff-marker-added.djs-connection .djs-visual > path,
+.bpmn-diff-marker-removed.djs-connection .djs-visual > path,
+.bpmn-diff-marker-changed.djs-connection .djs-visual > path,
+.bpmn-diff-marker-layout.djs-connection .djs-visual > path {
+  stroke-width: 3px !important;
+}
+
+.bpmn-diff-marker-added.djs-connection .djs-visual > path {
+  stroke: #52c41a !important;
+}
+
+.bpmn-diff-marker-removed.djs-connection .djs-visual > path {
+  stroke: #ff4d4f !important;
+}
+
+.bpmn-diff-marker-changed.djs-connection .djs-visual > path {
+  stroke: #faad14 !important;
+}
+
+.bpmn-diff-marker-layout.djs-connection .djs-visual > path {
+  stroke: #1890ff !important;
+}
+
+@media (max-width: 1100px) {
+  .bpmn-diff-body {
+    grid-template-columns: 1fr;
+  }
+
+  .bpmn-diff-viewers--horizontal {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .bpmn-diff-changes-panel,
+  .bpmn-diff-viewers {
+    height: auto;
+    min-height: 520px;
+    max-height: none;
+  }
+}
