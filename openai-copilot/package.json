@@ -22,7 +22,8 @@
     "eject": "react-scripts eject",
     "server": "node index-azure-openai.js",
     "server:azure": "node index-azure-openai.js",
-    "server:openai": "node index-openai.js"
+    "server:openai": "node index-openai.js",
+    "server:ollama": "node index-ollama.js"
   },
   "eslintConfig": {
     "extends": [
