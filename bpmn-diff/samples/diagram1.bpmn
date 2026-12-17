@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_0fmo0l8" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:process id="Process_19dx15m" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0hx4tkd" name="start event">
+      <bpmn:outgoing>Flow_0z4jw17</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Activity_07a96ao" name="task">
+      <bpmn:incoming>Flow_0z4jw17</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uadi9v</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_0z4jw17" sourceRef="StartEvent_0hx4tkd" targetRef="Activity_07a96ao" />
+    <bpmn:intermediateThrowEvent id="Event_0kwzn8c" name="end event">
+      <bpmn:incoming>Flow_0uadi9v</bpmn:incoming>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:sequenceFlow id="Flow_0uadi9v" sourceRef="Activity_07a96ao" targetRef="Event_0kwzn8c" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_19dx15m">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_0hx4tkd">
+        <dc:Bounds x="156" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="148" y="125" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_07a96ao_di" bpmnElement="Activity_07a96ao">
+        <dc:Bounds x="260" y="60" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0kwzn8c_di" bpmnElement="Event_0kwzn8c">
+        <dc:Bounds x="432" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="426" y="125" width="49" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0z4jw17_di" bpmnElement="Flow_0z4jw17">
+        <di:waypoint x="192" y="100" />
+        <di:waypoint x="260" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uadi9v_di" bpmnElement="Flow_0uadi9v">
+        <di:waypoint x="360" y="100" />
+        <di:waypoint x="432" y="100" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
