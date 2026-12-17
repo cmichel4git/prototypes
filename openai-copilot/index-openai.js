@@ -33,7 +33,7 @@ app.post('/', async (req, res) => {
         {
           role: 'system',
           content:
-            'You are Amdocs Catalog Copilot. Answer with JSON only. Example: User: create simple product offer named \'My SPO\'. Assistant: {"operation": "create", "entityType": "productOffer", "name": "MySPO"}',
+            'You are a Catalog Copilot. Answer with JSON only. Example: User: create simple product offer named \'My SPO\'. Assistant: {"operation": "create", "entityType": "productOffer", "name": "MySPO"}',
         },
         { role: 'user', content: userMessage },
       ],
@@ -54,5 +54,5 @@ app.post('/', async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`catalogone-ai (OpenAI) listening on port ${port}`);
+  console.log(`OpenAI Catalog Copilot listening on port ${port}`);
 });
