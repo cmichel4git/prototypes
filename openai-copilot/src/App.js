@@ -34,7 +34,7 @@ function App() {
 
       setResponse(data.message);
     } catch (err) {
-      setError(err.message || 'Failed to reach Catalog Copilot server.');
+      setError(err.message || 'Failed to reach OpenAI Copilot server.');
     } finally {
       setLoading(false);
     }
@@ -42,7 +42,7 @@ function App() {
 
   return (
     <div className="App">
-      <h2>Amdocs Catalog Copilot</h2>
+      <h2>OpenAI Copilot</h2>
       <div align="center">
         <form onSubmit={handleSubmit}>
           <input
