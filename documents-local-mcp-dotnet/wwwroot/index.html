@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Local Documents</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Local documents<small>Private knowledge base</small></span>
+      </a>
+      <div class="library-heading">
+        <span>Your library</span>
+        <span id="document-count" class="count-pill">…</span>
+      </div>
+      <div id="document-list" class="document-list" aria-live="polite">
+        <p class="muted">Loading documents…</p>
+      </div>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span>Files stay on this machine</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">DOCUMENT ASSISTANT</span><h1>Ask your documents</h1></div>
+        <span class="local-badge"><span class="status-dot"></span> Local workspace</span>
+      </header>
+
+      <section class="conversation" aria-live="polite">
+        <div class="welcome-card" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">⌕</div>
+          <p class="eyebrow">YOUR DOCUMENTS, AT YOUR FINGERTIPS</p>
+          <h2>What would you like to know?</h2>
+          <p>Ask a question and get the most relevant passages from your files, with sources you can open.</p>
+          <div class="suggestions">
+            <button type="button" class="suggestion">What topics are covered?</button>
+            <button type="button" class="suggestion">Find key information in my files</button>
+          </div>
+        </div>
+        <div id="conversation-items" class="conversation-items"></div>
+      </section>
+
+      <form id="question-form" class="composer">
+        <label class="sr-only" for="question">Ask a question about your documents</label>
+        <textarea id="question" name="question" rows="1" maxlength="1000"
+          placeholder="Ask a question about your documents…" required></textarea>
+        <button id="submit-button" type="submit" aria-label="Send question">
+          <span>Ask</span><span aria-hidden="true">↑</span>
+        </button>
+        <p>Answers are based on matching excerpts from your local files.</p>
+      </form>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
