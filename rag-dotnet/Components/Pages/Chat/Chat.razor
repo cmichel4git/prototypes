@@ -1,0 +1,190 @@
+﻿@page "/"
+@using System.ComponentModel
+@inject IChatClient ChatClient
+@inject NavigationManager Nav
+@inject SemanticSearch Search
+@implements IDisposable
+
+<PageTitle>Local documents chat</PageTitle>
+
+<ChatHeader OnNewChat="@ResetConversationAsync" />
+
+<ChatMessageList Messages="@messages" InProgressMessage="@currentResponseMessage">
+    <NoMessagesContent>
+        <div>Ask about the included TrailMaster GPS Watch guide, or add PDF, Markdown, or text files to <code>wwwroot/Data</code>.</div>
+    </NoMessagesContent>
+</ChatMessageList>
+
+<div class="chat-container">
+    <ChatSuggestions OnSelected="@AddUserMessageAsync" @ref="@chatSuggestions" />
+    <ChatInput OnSend="@AddUserMessageAsync" @ref="@chatInput" />
+</div>
+
+@code {
+    private const string SystemPrompt = @"
+        You are an assistant who answers questions about information you retrieve.
+        Do not answer questions about anything else.
+        Use only simple markdown to format your responses.
+
+        Use the LoadDocuments tool to prepare for searches before answering any questions.
+
+        Use the Search tool to find relevant information. When you do this, end your
+        reply with citations in the special XML format:
+
+        <citation filename='string'>exact quote here</citation>
+
+        Always include the citation in your response if there are results.
+        If a search returns no results, say that the documents do not contain relevant information.
+        Do not answer from general knowledge or invent sources.
+
+        The quote must be max 5 words, taken word-for-word from the search result, and is the basis for why the citation is relevant.
+        Don't refer to the presence of citations; just emit these tags right at the end, with no surrounding text.
+        ";
+
+    private int statefulMessageCount;
+    private readonly ChatOptions chatOptions = new();
+    private readonly List<ChatMessage> messages = new();
+    private CancellationTokenSource? currentResponseCancellation;
+    private ChatMessage? currentResponseMessage;
+    private ChatInput? chatInput;
+    private ChatSuggestions? chatSuggestions;
+    private readonly List<DocumentCitation> turnCitations = [];
+    private bool searchWasPerformed;
+    private bool searchReturnedResults;
+
+    protected override void OnInitialized()
+    {
+        statefulMessageCount = 0;
+        messages.Add(new(ChatRole.System, SystemPrompt));
+        chatOptions.Tools = [
+            AIFunctionFactory.Create(LoadDocumentsAsync),
+            AIFunctionFactory.Create(SearchAsync)
+        ];
+    }
+
+    private async Task AddUserMessageAsync(ChatMessage userMessage)
+    {
+        CancelAnyCurrentResponse();
+        searchWasPerformed = false;
+        searchReturnedResults = false;
+        turnCitations.Clear();
+
+        // Add the user message to the conversation
+        messages.Add(userMessage);
+        chatSuggestions?.Clear();
+        await chatInput!.FocusAsync();
+
+        // Stream and display a new response from the IChatClient
+        var responseText = new TextContent("");
+        currentResponseMessage = new ChatMessage(ChatRole.Assistant, [responseText]);
+        currentResponseCancellation = new();
+        await foreach (var update in ChatClient.GetStreamingResponseAsync(messages.Skip(statefulMessageCount), chatOptions, currentResponseCancellation.Token))
+        {
+            messages.AddMessages(update, filter: c => c is not TextContent);
+            responseText.Text += update.Text;
+            chatOptions.ConversationId = update.ConversationId;
+            ChatMessageItem.NotifyChanged(currentResponseMessage);
+        }
+
+        if (searchWasPerformed && !searchReturnedResults)
+        {
+            responseText.Text = "I couldn't find relevant information in the local documents.";
+            ChatMessageItem.NotifyChanged(currentResponseMessage!);
+        }
+        else if (turnCitations.Count > 0)
+        {
+            var answer = CitationMarkup.Remove(responseText.Text);
+            var citations = string.Join(Environment.NewLine, turnCitations.Select(CitationMarkup.Create));
+            responseText.Text = string.IsNullOrWhiteSpace(answer)
+                ? citations
+                : $"{answer}{Environment.NewLine}{Environment.NewLine}{citations}";
+            ChatMessageItem.NotifyChanged(currentResponseMessage!);
+        }
+
+        // Store the final response in the conversation, and begin getting suggestions
+        messages.Add(currentResponseMessage!);
+        statefulMessageCount = chatOptions.ConversationId is not null ? messages.Count : 0;
+        currentResponseMessage = null;
+        chatSuggestions?.Update(messages);
+    }
+
+    private void CancelAnyCurrentResponse()
+    {
+        // If a response was cancelled while streaming, include it in the conversation so it's not lost
+        if (currentResponseMessage is not null)
+        {
+            messages.Add(currentResponseMessage);
+        }
+
+        currentResponseCancellation?.Cancel();
+        currentResponseMessage = null;
+    }
+
+    private async Task ResetConversationAsync()
+    {
+        CancelAnyCurrentResponse();
+        messages.Clear();
+        messages.Add(new(ChatRole.System, SystemPrompt));
+        chatOptions.ConversationId = null;
+        statefulMessageCount = 0;
+        chatSuggestions?.Clear();
+        await chatInput!.FocusAsync();
+    }
+
+    [Description("Loads the documents needed for performing searches. Must be completed before a search can be executed, but only needs to be completed once.")]
+    private async Task LoadDocumentsAsync()
+    {
+        await InvokeAsync(StateHasChanged);
+        await Search.LoadDocumentsAsync();
+    }
+
+    [Description("Searches for information using a phrase or keyword. Relies on documents already being loaded.")]
+    private async Task<IEnumerable<string>> SearchAsync(
+        [Description("The phrase to search for.")] string searchPhrase,
+        [Description("If possible, specify the filename to search that file only. If not provided or empty, the search includes all files.")] string filenameFilter = "")
+    {
+        await InvokeAsync(StateHasChanged);
+        searchWasPerformed = true;
+        var results = await Search.SearchAsync(searchPhrase, filenameFilter, maxResults: 5);
+        searchReturnedResults = results.Count > 0;
+        turnCitations.Clear();
+        foreach (var group in results
+                     .GroupBy(item => item.DocumentId, StringComparer.OrdinalIgnoreCase)
+                     .Take(3))
+        {
+            var sourceText = group
+                .Select(result => result.Text)
+                .FirstOrDefault(ContainsCitationPassage)
+                ?? group.First().Text;
+            turnCitations.Add(new DocumentCitation(group.Key, GetCitationQuote(sourceText)));
+        }
+
+        return results.Select(result =>
+            $"<result filename=\"{result.DocumentId}\">{result.Text}</result>");
+    }
+
+    private static bool ContainsCitationPassage(string text) =>
+        text.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Any(line => line.Trim() is { Length: > 0 } trimmed && !trimmed.StartsWith('#'));
+
+    private static string GetCitationQuote(string text)
+    {
+        var lines = text.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .ToArray();
+        var firstLine = lines.FirstOrDefault(line => !line.StartsWith('#')) ?? lines.FirstOrDefault() ?? text;
+        firstLine = System.Text.RegularExpressions.Regex.Replace(firstLine, @"^#{1,6}\s*", "")
+            .Trim()
+            .TrimStart('-', '*')
+            .Trim();
+
+        var quote = string.Join(
+            ' ',
+            firstLine.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Take(5));
+        return quote;
+    }
+
+    public void Dispose()
+        => currentResponseCancellation?.Cancel();
+}

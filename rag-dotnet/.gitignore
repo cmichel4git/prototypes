@@ -1,0 +1,8 @@
+bin/
+obj/
+vector-store.db
+vector-store.db-shm
+vector-store.db-wal
+wwwroot/Data/*
+!wwwroot/Data/Example_Emergency_Survival_Kit.pdf
+!wwwroot/Data/Example_GPS_Watch.md
